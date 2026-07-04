@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f2ea" />
+    <meta name="description" content="Receipt themed offline progressive music player." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Syau's Player Receipt Edition</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="Theme picker">
+        <span class="rail-label">LIGHT<br />MODE</span>
+        <button class="theme-chip active" data-theme-choice="light" title="Light mode" aria-label="Light mode">
+          <span class="sun-icon"></span>
+        </button>
+        <button class="theme-chip" data-theme-choice="dark" title="Dark mode" aria-label="Dark mode">
+          <span class="moon-icon"></span>
+        </button>
+        <span class="rail-label">DARK<br />MODE</span>
+      </aside>
+
+      <main class="receipt" aria-label="Music player">
+        <div class="receipt-teeth top"></div>
+        <section class="player">
+          <header class="topbar">
+            <button class="icon-button" id="menuButton" title="Playlist" aria-label="Open playlist">
+              <span class="hamburger"></span>
+            </button>
+            <div class="brand">
+              <h1>SYAU'S PLAYER</h1>
+              <p>RECEIPT EDITION</p>
+            </div>
+            <button class="icon-button" id="searchButton" title="Search" aria-label="Search songs">
+              <span class="search-icon"></span>
+            </button>
+          </header>
+
+          <div class="receipt-line"></div>
+          <section class="meta-row" aria-label="Receipt details">
+            <div>
+              <span>DATE:</span>
+              <strong id="dateText">25/05/2025</strong>
+            </div>
+            <div>
+              <span>TIME:</span>
+              <strong id="timeText">09:41 PM</strong>
+            </div>
+            <div>
+              <span>ORDER ID:</span>
+              <strong id="orderText">#MP-2026-0704</strong>
+            </div>
+            <div>
+              <span>NO.</span>
+              <strong id="countText">00000</strong>
+            </div>
+          </section>
+          <div class="receipt-line"></div>
+
+          <section class="now-playing" aria-label="Now playing">
+            <div class="section-title"><span>*</span><strong>NOW PLAYING</strong><span>*</span></div>
+            <div class="turntable" aria-hidden="true">
+              <div class="record-wrap">
+                <div class="record" id="record">
+                  <div class="groove g1"></div>
+                  <div class="groove g2"></div>
+                  <div class="groove g3"></div>
+                  <div class="groove g4"></div>
+                  <div class="label">
+                    <span id="labelTitle">NO TRACK</span>
+                    <span id="labelArtist">ADD MUSIC</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tonearm" id="tonearm">
+                <img src="./assets/needle.png" alt="" />
+              </div>
+            </div>
+          </section>
+
+          <section class="track-copy" aria-live="polite">
+            <div>
+              <h2 id="trackTitle">ADD YOUR MUSIC</h2>
+              <p id="artistName">Choose files or a folder</p>
+            </div>
+            <button class="heart" id="favoriteButton" title="Favorite" aria-label="Toggle favorite">♡</button>
+          </section>
+
+          <div class="receipt-line"></div>
+          <section class="stats-grid" aria-label="Track details">
+            <span>ALBUM</span><strong id="albumText">LOCAL LIBRARY</strong>
+            <span>TRACK</span><strong id="trackText">00 / 00</strong>
+            <span>DURATION</span><strong id="durationText">00:00</strong>
+            <span>BITRATE</span><strong id="bitrateText">LOCAL</strong>
+            <span>FORMAT</span><strong id="formatText">AUDIO</strong>
+          </section>
+          <div class="receipt-line"></div>
+
+          <section class="transport" aria-label="Playback controls">
+            <div class="time-row">
+              <span id="currentTimeText">00:00</span>
+              <input id="seekBar" class="range" type="range" min="0" max="1000" value="0" aria-label="Seek" />
+              <span id="totalTimeText">00:00</span>
+            </div>
+            <div class="controls-row">
+              <button class="icon-button small" id="shuffleButton" title="Shuffle" aria-label="Shuffle">
+                <span class="shuffle-icon"></span>
+              </button>
+              <button class="icon-button large" id="prevButton" title="Previous" aria-label="Previous">
+                <span class="prev-icon"></span>
+              </button>
+              <button class="play-button" id="playButton" title="Play" aria-label="Play">
+                <span class="play-glyph"></span>
+              </button>
+              <button class="icon-button large" id="nextButton" title="Next" aria-label="Next">
+                <span class="next-icon"></span>
+              </button>
+              <button class="icon-button small" id="repeatButton" title="Repeat" aria-label="Repeat">
+                <span class="repeat-icon"></span>
+              </button>
+            </div>
+          </section>
+
+          <div class="receipt-line"></div>
+          <nav class="tabbar" aria-label="Tools">
+            <button class="tab active" data-panel="playlistPanel">
+              <span class="tab-icon list-note"></span>
+              <span>PLAYLIST</span>
+            </button>
+            <button class="tab" data-panel="equalizerPanel">
+              <span class="tab-icon sliders"></span>
+              <span>EQUALIZER</span>
+            </button>
+            <button class="tab" data-panel="settingsPanel">
+              <span class="tab-icon gear"></span>
+              <span>SETTINGS</span>
+            </button>
+          </nav>
+
+          <section class="panel active" id="playlistPanel" aria-label="Playlist">
+            <div class="actions-row">
+              <button class="receipt-button" id="folderButton">ADD FOLDER</button>
+              <label class="receipt-button file-label">
+                ADD FILES
+                <input id="fileInput" type="file" accept="audio/*" multiple />
+              </label>
+              <button class="receipt-button" id="installButton" hidden>INSTALL</button>
+            </div>
+            <div class="search-wrap" id="searchWrap">
+              <input id="searchInput" type="search" placeholder="SEARCH RECEIPT..." autocomplete="off" />
+            </div>
+            <ol class="playlist" id="playlist"></ol>
+            <p class="empty-state" id="emptyState">NO TRACKS YET - ADD A FOLDER OR AUDIO FILES</p>
+          </section>
+
+          <section class="panel" id="equalizerPanel" aria-label="Equalizer">
+            <div class="eq-grid">
+              <label>BASS <input class="range eq" type="range" min="-12" max="12" value="0" data-band="0" /></label>
+              <label>LOW <input class="range eq" type="range" min="-12" max="12" value="0" data-band="1" /></label>
+              <label>MID <input class="range eq" type="range" min="-12" max="12" value="0" data-band="2" /></label>
+              <label>HIGH <input class="range eq" type="range" min="-12" max="12" value="0" data-band="3" /></label>
+              <label>AIR <input class="range eq" type="range" min="-12" max="12" value="0" data-band="4" /></label>
+            </div>
+          </section>
+
+          <section class="panel" id="settingsPanel" aria-label="Settings">
+            <div class="settings-list">
+              <label class="switch-row">DARK RECEIPT <input id="darkToggle" type="checkbox" /></label>
+              <label class="switch-row">REMEMBER FOLDER <input id="rememberToggle" type="checkbox" checked /></label>
+              <button class="receipt-button wide" id="refreshButton">RESCAN SAVED FOLDER</button>
+              <button class="receipt-button wide danger" id="clearButton">CLEAR PLAYLIST</button>
+            </div>
+          </section>
+
+          <div class="barcode" aria-hidden="true"></div>
+          <p class="thanks">THANK YOU FOR LISTENING!</p>
+        </section>
+        <div class="receipt-teeth bottom"></div>
+      </main>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="drawer" aria-label="Library drawer">
+      <header>
+        <strong>LOCAL LIBRARY</strong>
+        <button class="icon-button" id="closeDrawer" aria-label="Close playlist">×</button>
+      </header>
+      <p id="accessNote">Folder access is available in Chromium browsers. Other browsers can use Add Files.</p>
+      <div id="drawerList"></div>
+    </aside>
+
+    <audio id="audio" preload="metadata"></audio>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
